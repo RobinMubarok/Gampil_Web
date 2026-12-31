@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10131d">
+    <meta name="description" content="Panduan Gampil berurutan: sintaks, tipe data, fungsi, tabel, percabangan, dan perulangan.">
+    <title>Panduan Gampil — Gampil Studio</title>
+    <link rel="stylesheet" href="playground.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="playground.html" aria-label="Kembali ke Gampil Studio">
+                <span class="brand-mark" aria-hidden="true">g</span>
+                <span class="brand-copy">
+                    <strong>gampil<span>.studio</span></strong>
+                    <small>PANDUAN BAHASA</small>
+                </span>
+            </a>
+            <div class="topbar-actions">
+                <a class="docs-link" href="playground.html">← Kembali ke editor</a>
+            </div>
+        </header>
+
+        <main class="guide-shell">
+            <div class="guide-hero">
+                <p class="eyebrow">PANDUAN BERURUTAN</p>
+                <h1>Belajar Gampil, langkah demi langkah.</h1>
+                <p>Ikuti program contoh dari awal sampai akhir: mulai dari bentuk program dan variabel, lalu fungsi, data, percabangan, dan perulangan.</p>
+            </div>
+
+            <div class="guide-layout">
+                <nav class="guide-nav" aria-label="Daftar isi panduan">
+                    <p class="guide-nav-title">URUTAN MATERI</p>
+                    <ol>
+                        <li><a href="#gambaran"><span>01</span> Gambaran umum</a></li>
+                        <li><a href="#struktur"><span>02</span> Struktur program</a></li>
+                        <li><a href="#variabel"><span>03</span> Variabel dan tipe</a></li>
+                        <li><a href="#fungsi"><span>04</span> Output dan fungsi</a></li>
+                        <li><a href="#data"><span>05</span> Tabel dan pointer</a></li>
+                        <li><a href="#percabangan"><span>06</span> Guard dan kondisi</a></li>
+                        <li><a href="#perulangan"><span>07</span> Perulangan redo</a></li>
+                        <li><a href="#komentar"><span>08</span> Komentar dan baris</a></li>
+                        <li><a href="#referensi"><span>09</span> Referensi tipe</a></li>
+                    </ol>
+                </nav>
+
+                <article class="guide-article">
+                    <section class="guide-section" id="gambaran">
+                        <span class="guide-step">LANGKAH 01</span>
+                        <h2>Gambaran umum</h2>
+                        <p>Gampil adalah bahasa yang dirancang untuk menyajikan alur algoritma dengan sintaks yang mudah dibaca dan dapat dikompilasi. Bentuknya memadukan gaya tingkat tinggi dengan beberapa konsep yang dekat dengan Assembly.</p>
+                        <p>File sumber Gampil memakai ekstensi <code>.ga</code>. Contoh di panduan ini mengikuti urutan program: fungsi utama <code>algo</code> lebih dahulu, kemudian fungsi bantu dan catatan tipe.</p>
+                        <a class="guide-back-link" href="playground.html">Coba kode di editor <span aria-hidden="true">→</span></a>
+                    </section>
+
+                    <section class="guide-section" id="struktur">
+                        <span class="guide-step">LANGKAH 02</span>
+                        <h2>Kenali struktur program dan blok</h2>
+                        <p>Contoh dimulai dengan mendefinisikan fungsi utama bernama <code>algo</code>. Tanda titik dua membuka blok. Kata <code>ok</code> menutup blok fungsi; pola pembuka dan penutup ini juga dipakai pada kondisi serta perulangan.</p>
+                        <pre class="guide-code"><code>define (algo (args? asc8[][]))? bitOff:
+    printf "Hello World!"
+ok</code></pre>
+                        <p>Bagian dalam tanda kurung setelah nama fungsi adalah parameter. Di sini, <code>args</code> bertipe <code>asc8[][]</code>, sedangkan <code>bitOff</code> menyatakan tipe hasil fungsi utama.</p>
+                        <div class="guide-callout">Baca kode dari atas ke bawah. Setiap blok yang dibuka dengan <code>:</code> perlu diakhiri dengan <code>ok</code> sesuai tingkat bloknya.</div>
+                    </section>
+
+                    <section class="guide-section" id="variabel">
+                        <span class="guide-step">LANGKAH 03</span>
+                        <h2>Deklarasi variabel dan tipe data</h2>
+                        <p>Nama variabel diikuti tanda tanya dan tipe. Gunakan <code>let</code> untuk memberi nilai awal. Contoh program memakai deklarasi dan inisialisasi terpisah maupun dalam satu pernyataan.</p>
+                        <pre class="guide-code"><code>let y? rat32 be 0.5
+x? num16; let x be 3
+let z? num16 be 4</code></pre>
+                        <ul>
+                            <li><code>x? num16</code> mendeklarasikan variabel bertipe angka 16-bit.</li>
+                            <li><code>let x be 3</code> memberi nilai pada variabel yang sudah dideklarasikan.</li>
+                            <li><code>let z? num16 be 4</code> menggabungkan deklarasi dan pemberian nilai.</li>
+                        </ul>
+                        <p>Kata <code>equal</code> dapat dipakai sebagai pengganti <code>be</code> untuk nilai konstanta. Bentuk <code>be equalTo</code> digunakan untuk variabel lingkup global. Contoh tipe dinamis tanpa anotasi tipe adalah <code>let nama be "Gampil"</code>.</p>
+                        <p>Nama variabel juga dapat mewakili register prosesor, seperti pada contoh berikut:</p>
+                        <pre class="guide-code"><code>let varReg? eax be 20</code></pre>
+                    </section>
+
+                    <section class="guide-section" id="fungsi">
+                        <span class="guide-step">LANGKAH 04</span>
+                        <h2>Output, ekspresi, dan fungsi bantu</h2>
+                        <p>Fungsi <code>printf</code> menampilkan teks. Penanda seperti <code>%d</code> diisi nilai argumen berikutnya; <code>\n</code> membuat baris baru. Contoh juga memakai <code>print</code> dan <code>printn</code> untuk keluaran teks.</p>
+                        <p>Pemanggilan fungsi mengikuti gaya I-expression: argumen dipisahkan spasi. Fungsi <code>add</code> menerima <code>a</code> dan <code>b</code>; parameter <code>b</code> memiliki nilai awal sehingga pemanggilan dapat menyertakan satu atau dua argumen.</p>
+                        <pre class="guide-code"><code>printf "added: %d\n" (add z x)
+printf "added: %d\n" (add z)
+
+define (add (a? num16) (let b? num16 be 0))? num16:
+    return a + b
+ok</code></pre>
+                        <p>Ekspresi <code>(add z x)</code> mengirim dua nilai. Pada <code>(add z)</code>, nilai awal <code>0</code> digunakan untuk parameter <code>b</code>. Operator matematika, seperti <code>+</code>, dapat dipakai di dalam ekspresi.</p>
+                        <p>Contoh juga mendefinisikan <code>greet</code>, fungsi tanpa parameter yang mencetak sapaan:</p>
+                        <pre class="guide-code"><code>define (greet)? bitOff:
+    print "Greetings!"
+ok</code></pre>
+                        <h3>Kelompok operator</h3>
+                        <div class="guide-table-wrap">
+                            <table class="guide-table">
+                                <thead>
+                                    <tr><th>Kelompok</th><th>Operator</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Matematika</td><td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>, <code>^</code></td></tr>
+                                    <tr><td>Relasi</td><td><code>&lt;</code>, <code>&gt;</code>, <code>=</code>, <code>!</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>!=</code></td></tr>
+                                    <tr><td>Bitwise</td><td><code>&amp;</code>, <code>|</code>, <code>||</code>, <code>~</code>, <code>&gt;&gt;</code>, <code>&lt;&lt;</code></td></tr>
+                                    <tr><td>Boolean</td><td><code>and</code>, <code>or</code>, <code>not</code></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="guide-section" id="data">
+                        <span class="guide-step">LANGKAH 05</span>
+                        <h2>Tabel, field, dan pointer</h2>
+                        <p>Kurung kurawal membentuk kumpulan nilai. Tipe dan ukuran dapat dicantumkan pada deklarasi. Indeks tabel dimulai dari nol.</p>
+                        <pre class="guide-code"><code>let num? num16[3] be {1, 3, 5}
+printf "%d\n" num[0]</code></pre>
+                        <p>Ukuran yang tidak ditulis pada deklarasi array membuat variabel menjadi pointer. Contoh mengalokasikan data melalui <code>malloc</code>:</p>
+                        <pre class="guide-code"><code>let num2? num32[] be (num32[](malloc 2))</code></pre>
+                        <p>Contoh juga menggunakan tipe <code>field</code> untuk data dengan elemen berbeda dan data bernama:</p>
+                        <pre class="guide-code"><code>let user? field be {1, "John Doe"}
+let hash? field be {let id? num16 be 2, let name? asc8[] be "John Doe", 6, 7, "hello"}
+printf "%d\n" user[0]
+printf "%d\n" hash.id</code></pre>
+                        <p>Elemen tabel biasa diakses dengan <code>[indeks]</code>; elemen bernama pada contoh diakses dengan <code>.nama</code>. Operator <code>@</code> mengambil alamat, sedangkan akhiran <code>@</code> membaca nilai melalui pointer.</p>
+                        <pre class="guide-code"><code>let num3? num16[] be @x
+printf "%d\n" num3@</code></pre>
+                    </section>
+
+                    <section class="guide-section" id="percabangan">
+                        <span class="guide-step">LANGKAH 06</span>
+                        <h2>Percabangan dengan guard</h2>
+                        <p>Kondisi pertama diawali <code>if</code>. Kata <code>but</code> memisahkan guard berikutnya, dan <code>ok</code> menutup seluruh blok kondisi. Contoh memeriksa nilai <code>x</code> dengan beberapa guard.</p>
+                        <pre class="guide-code"><code>if x &gt; 5:
+    printn "Higher than 5\n"
+but
+x = 5:
+    printn "Equal to 5\n"
+but
+x &lt;= 5:
+    printn "Less than 5\n"
+but
+else and x &gt;= 5:
+    printn "Exclusion found!"
+but
+ok</code></pre>
+                        <p>Guard yang benar dapat sama-sama dijalankan. Menambahkan <code>else</code> pada sebuah guard membuatnya menjadi pilihan pengecualian terhadap guard sebelumnya yang sudah cocok. Kata boolean yang tersedia mencakup <code>and</code>, <code>or</code>, dan <code>not</code>.</p>
+                        <div class="guide-callout">Operator relasi mencakup <code>&lt;</code>, <code>&gt;</code>, <code>=</code>, <code>!</code>, <code>&lt;=</code>, <code>&gt;=</code>, dan <code>!=</code>.</div>
+                    </section>
+
+                    <section class="guide-section" id="perulangan">
+                        <span class="guide-step">LANGKAH 07</span>
+                        <h2>Ulangi pekerjaan dengan <code>redo</code></h2>
+                        <p>Gampil memakai <code>redo</code> untuk mengulang isi tabel, membuat loop berhenti dengan <code>stop</code>, atau menjalankan loop berbasis kondisi.</p>
+                        <h3>Mengunjungi elemen tabel</h3>
+                        <pre class="guide-code"><code>redo num as i? num16:
+    printn "Looping\n"
+ok</code></pre>
+                        <p>Bentuk <code>redo tabel as iterator:</code> berjalan sekali untuk setiap elemen tabel.</p>
+                        <h3>Mengulang lalu berhenti</h3>
+                        <pre class="guide-code"><code>redo num quite as j? num16:
+    printn "Looping"
+    stop
+ok</code></pre>
+                        <p><code>stop</code> menghentikan perulangan. Contoh sumber juga menunjukkan bentuk loop tanpa kondisi awal yang keluar setelah sebuah kondisi terpenuhi, serta bentuk ringkas <code>redo: while kondisi</code>.</p>
+                        <p>Pada variasi <code>redo num quite as j</code>, contoh memakai tabel berisi tiga elemen sebagai batas iterasi. <code>stop</code> di dalam blok menghentikan perulangan ketika pernyataan itu dijalankan.</p>
+                        <pre class="guide-code"><code>redo: while x &lt; 5
+    let x be x + 1
+ok</code></pre>
+                        <p>Setiap blok perulangan ditutup dengan <code>ok</code>.</p>
+                    </section>
+
+                    <section class="guide-section" id="komentar">
+                        <span class="guide-step">LANGKAH 08</span>
+                        <h2>Komentar dan pemisah pernyataan</h2>
+                        <p>Titik koma tidak wajib untuk mengakhiri baris. Gunakan baris baru untuk memisahkan pernyataan; titik koma dapat menggabungkan beberapa pernyataan pada satu baris.</p>
+                        <pre class="guide-code"><code>let x? num16 be 5
+printf "%d" x
+
+let y? num16 be 7; printf "%d" y</code></pre>
+                        <p>Garis miring terbalik memulai komentar satu baris. Tanda backtick membuka dan menutup komentar multi-baris, sebagaimana catatan panjang di bagian akhir contoh.</p>
+                        <pre class="guide-code"><code>\ komentar satu baris
+
+`
+komentar
+lebih dari satu baris
+`</code></pre>
+                    </section>
+
+                    <section class="guide-section" id="referensi">
+                        <span class="guide-step">LANGKAH 09</span>
+                        <h2>Ringkasan tipe portabel</h2>
+                        <p>Bagian akhir contoh merangkum keluarga tipe dasar Gampil.</p>
+                        <div class="guide-table-wrap">
+                            <table class="guide-table">
+                                <thead>
+                                    <tr><th>Keluarga</th><th>Tipe</th><th>Kegunaan</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Bit</td><td><code>bitOff</code>, <code>bitOn</code></td><td>Tipe status: <code>bitOff</code> berukuran 0 bit dan <code>bitOn</code> 1 bit.</td></tr>
+                                    <tr><td>ASCII</td><td><code>asc8</code> sampai <code>asc64</code></td><td>Nilai tanpa tanda dengan ukuran 8, 16, 32, atau 64 bit.</td></tr>
+                                    <tr><td>Number</td><td><code>num8</code> sampai <code>num64</code></td><td>Bilangan bulat bertanda dengan ukuran 8, 16, 32, atau 64 bit.</td></tr>
+                                    <tr><td>Rational</td><td><code>rat32</code>, <code>rat64</code>, <code>rat128</code></td><td>Bilangan rasional/desimal.</td></tr>
+                                    <tr><td>Field</td><td><code>field</code></td><td>Kumpulan data yang dapat berisi elemen dengan tipe berbeda.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>Gunakan tipe yang sesuai dengan jenis dan rentang nilai program. Setelah memahami urutan ini, kembali ke editor untuk mencoba mengubah contoh program.</p>
+                        <a class="guide-back-link" href="playground.html">Kembali ke editor <span aria-hidden="true">→</span></a>
+                    </section>
+                </article>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <span>Gampil Studio <span class="footer-separator">·</span> Panduan bahasa</span>
+            <span>Pelajari · Susun · Jalankan</span>
+        </footer>
+    </div>
+</body>
+</html>

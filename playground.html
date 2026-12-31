@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10131d">
+    <meta name="description" content="Editor browser sederhana untuk menulis kode dalam bahasa pemrograman Gampil.">
+    <title>Gampil Studio — Editor</title>
+    <link rel="stylesheet" href="playground.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="#editor" aria-label="Gampil Studio, editor">
+                <span class="brand-mark" aria-hidden="true">g</span>
+                <span class="brand-copy">
+                    <strong>gampil<span>.studio</span></strong>
+                    <small>PLAYGROUND</small>
+                </span>
+            </a>
+
+            <div class="project-name">
+                <span class="project-dot" aria-hidden="true"></span>
+                <span>proyek-baru</span>
+                <span class="project-branch">main</span>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="local-badge" id="connection-state"><span aria-hidden="true">●</span> Menghubungkan compiler</span>
+                <a class="docs-link" href="guide.html">Panduan Gampil <span aria-hidden="true">↗</span></a>
+            </div>
+        </header>
+
+        <main class="workspace" id="editor">
+            <aside class="sidebar" aria-label="Panel proyek dan referensi">
+                <section class="sidebar-section">
+                    <div class="section-heading">
+                        <span>PROYEK</span>
+                        <span class="section-action" aria-hidden="true">＋</span>
+                    </div>
+                    <a class="file-item active" href="#source-code">
+                        <span class="file-icon" aria-hidden="true">G</span>
+                        <span>main.ga</span>
+                        <span class="file-state" aria-label="Belum disimpan"></span>
+                    </a>
+                </section>
+
+                <section class="sidebar-section reference-section">
+                    <div class="section-heading"><span>REFERENSI CEPAT</span></div>
+                    <p class="reference-intro">Pola dasar sintaks Gampil</p>
+                    <div class="reference-card">
+                        <span class="reference-label">VARIABEL</span>
+                        <code>let skor? num16 be 10</code>
+                    </div>
+                    <div class="reference-card">
+                        <span class="reference-label">FUNGSI</span>
+                        <code>define (nama (x? num16))? num16:</code>
+                    </div>
+                    <div class="reference-card">
+                        <span class="reference-label">KONDISI</span>
+                        <code>if skor &gt; 5:</code>
+                    </div>
+                    <div class="reference-card">
+                        <span class="reference-label">PERULANGAN</span>
+                        <code>redo data as item:</code>
+                    </div>
+                </section>
+
+                <div class="sidebar-note">
+                    <span class="note-icon" aria-hidden="true">i</span>
+                    <p>Jalankan server lokal dari folder web. Program dikompilasi di komputer ini; hanya jalankan kode yang Anda percaya.</p>
+                </div>
+            </aside>
+
+            <section class="main-panel" aria-label="Editor kode">
+                <div class="tabbar">
+                    <div class="file-tab">
+                        <span class="file-icon" aria-hidden="true">G</span>
+                        <span>main.ga</span>
+                        <span class="tab-unsaved" aria-label="Perubahan belum disimpan"></span>
+                    </div>
+                    <div class="editor-tools" aria-label="Status editor">
+                        <span id="syntax-status" aria-live="polite">Gampil</span>
+                        <span class="tool-divider" aria-hidden="true"></span>
+                        <span>Indentasi: 4</span>
+                        <span class="tool-divider" aria-hidden="true"></span>
+                        <span>UTF-8</span>
+                    </div>
+                </div>
+
+                <div class="editor-heading">
+                    <div>
+                        <p class="eyebrow">RUANG KERJA</p>
+                        <h1>Tulis ide. Susun algoritma.</h1>
+                        <p class="heading-description">Tulis, jalankan, dan lihat hasil program Gampil Anda.</p>
+                    </div>
+                    <span class="language-pill"><span aria-hidden="true">◈</span> GAMPIL</span>
+                </div>
+
+                <div class="editor-frame">
+                    <div class="editor-toolbar">
+                        <div class="editor-breadcrumb">
+                            <span>proyek-baru</span><span class="crumb-separator">/</span><strong>main.ga</strong>
+                        </div>
+                        <div class="toolbar-actions">
+                            <span class="editable-hint"><span aria-hidden="true">✎</span> Editor interaktif</span>
+                            <button class="run-button" id="run-button" type="button">
+                                <span aria-hidden="true">▶</span> Jalankan <kbd>Ctrl ↵</kbd>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="code-area" id="source-code">
+                        <div class="line-numbers" id="line-numbers" aria-hidden="true"></div>
+                        <span class="visually-hidden" id="editor-label">Kode sumber Gampil</span>
+                        <div class="editor-stack">
+                            <div id="gampil-code" class="code-editor" contenteditable="plaintext-only" role="textbox" aria-labelledby="editor-label" aria-multiline="true" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="editor-help">define (algo (args? asc8[][]))? bitOff:
+    let nama? asc8[] be "Gampil"
+    let angka? num32 be 5
+
+    printf "Halo dari %s! " nama
+
+    if angka &gt; 0:
+        printf "Angka positif: %d " angka
+    but
+    ok
+
+    redo {1, 2, 3, 4, 5} as nilai? num32:
+        printf "%d " nilai
+    ok
+ok</div>
+                       </div>
+                    </div>
+                   <p class="visually-hidden" id="editor-help">Area ini dapat diedit. Tekan Control dan Enter untuk menjalankan program dengan compiler lokal.</p>
+                    <footer class="editor-status">
+                       <span><span class="status-indicator" id="status-indicator" aria-hidden="true"></span><span id="run-status">Menghubungkan compiler lokal...</span></span>
+                        <span>main.ga</span>
+                    </footer>
+                </div>
+
+               <section class="output-panel" aria-label="Output program">
+                   <div class="output-heading">
+                       <div><span class="output-prompt" aria-hidden="true">&gt;_</span><h2>OUTPUT</h2></div>
+                       <span id="output-state">Menunggu program dijalankan</span>
+                   </div>
+                   <pre id="run-output" aria-live="polite">Di PowerShell, dari folder web jalankan `python .\playground_server.py`, lalu buka http://127.0.0.1:8765.</pre>
+               </section>
+
+                <section class="welcome-card" aria-label="Mulai menggunakan Gampil">
+                    <div class="welcome-icon" aria-hidden="true">✦</div>
+                    <div>
+                        <h2>Eksperimen dengan bebas</h2>
+                       <p>Syntax highlighting aktif saat Anda mengetik. Tombol Jalankan memakai compiler lokal dan hanya untuk kode yang Anda percaya.</p>
+                    </div>
+                    <a href="guide.html" class="welcome-link">Baca panduan <span aria-hidden="true">→</span></a>
+                </section>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <span>Gampil Studio <span class="footer-separator">·</span> Editor kode berbasis browser</span>
+            <span>Compiler lokal <span class="footer-separator">·</span> Kode tetap di komputer Anda</span>
+        </footer>
+    </div>
+    <script src="playground.js" defer></script>
+</body>
+</html>
