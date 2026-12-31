@@ -8,6 +8,7 @@
     const runOutput = document.getElementById("run-output");
     const connectionState = document.getElementById("connection-state");
     const syntaxStatus = document.getElementById("syntax-status");
+    const isGitHubPages = location.hostname.endsWith(".github.io");
     let highlightSource = (source) => escapeHtml(source);
 
     function escapeHtml(value) {
@@ -293,6 +294,16 @@
     }
 
     async function checkConnection() {
+        if (isGitHubPages) {
+            showConnection(false, "Compiler tidak tersedia pada hosting statis");
+            runStatus.textContent = "Compiler tidak tersedia pada hosting statis";
+            outputState.textContent = "Hosting statis";
+            runOutput.textContent = "GitHub Pages hanya meng-host editor dan panduan; kode tidak dapat dijalankan online.\n\nUntuk menjalankan secara lokal, instal Python dan GCC, unduh repositori Gampil, lalu dari folder web jalankan:\npython .\\playground_server.py\nBuka http://127.0.0.1:8765.";
+            runButton.disabled = true;
+            runButton.title = "GitHub Pages tidak menjalankan compiler Gampil.";
+            return;
+        }
+
         try {
             const response = await fetch("/api/status", { cache: "no-store" });
             if (!response.ok) throw new Error("Server lokal tidak merespons.");
@@ -305,6 +316,8 @@
     }
 
     async function runProgram() {
+        if (isGitHubPages) return;
+
         runButton.disabled = true;
         runButton.classList.add("is-running");
         runStatus.textContent = "Mengompilasi dan menjalankan...";
